@@ -148,6 +148,12 @@ def test_main_runs_one_command(tmp_path, monkeypatch, capsys):
     assert "Best picks against Axe" in capsys.readouterr().out
     assert main.main(["--no-color", "player", "abc"]) == 1
 
+    def closed_input(prompt):
+        raise EOFError
+
+    monkeypatch.setattr("builtins.input", closed_input)
+    assert main.main(["--no-color", "player"]) == 1  # asks for an ID, but there is no input
+
 
 def test_main_opens_the_window_by_default(monkeypatch, tmp_path):
     opened = []

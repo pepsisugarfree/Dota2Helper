@@ -95,5 +95,9 @@ class App:
         except USER_ERRORS as error:
             self.cli.error(str(error))
             return 1
+        except (EOFError, KeyboardInterrupt):
+            # the command asked something, but the input is closed or Ctrl+C was pressed
+            self.cli.print()
+            return 1
         self.autosave()
         return 0
