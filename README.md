@@ -48,7 +48,7 @@ Data is kept in `%USERPROFILE%\.dota2helper`: `cache/` (heroes and match stats o
 
 ## Windows build
 
-Ready programs need no Python: `Dota2Helper-windows.zip` has `Dota2Helper.exe` (the window) and `Dota2Helper-console.exe` (the console, takes the same commands, e.g. `Dota2Helper-console.exe counters pudge, axe`). The internet is needed on the first start to download the stats.
+Ready programs need no Python: download `Dota2Helper-windows.zip` from [Releases](https://github.com/pepsisugarfree/Dota2Helper/releases). It has `Dota2Helper.exe` (the window) and `Dota2Helper-console.exe` (the console, takes the same commands, e.g. `Dota2Helper-console.exe counters pudge, axe`). The internet is needed on the first start to download the stats.
 
 To build them yourself:
 
@@ -57,7 +57,7 @@ python -m pip install matplotlib pyinstaller
 python build.py
 ```
 
-The exe files and the zip appear in `dist/`. `python build.py --debug` makes a debug build: a folder `dist/Dota2Helper-debug/` with the exe and its libraries, and the window keeps a console where errors are printed.
+The exe files and the zip appear in `dist/` (it isn't in the repository, the build makes it). `python build.py --debug` makes a debug build: a folder `dist/Dota2Helper-debug/` with the exe and its libraries, and the window keeps a console where errors are printed.
 
 ## Structure
 
